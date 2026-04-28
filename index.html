@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>吉他效果器可视化 Demo</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="hero">
+      <img src="./assets/header.png" alt="Pedalboard Header" />
+    </div>
+    <header class="toolbar">
+      <div>
+        <p id="heroEyebrow" class="eyebrow">Guitar FX Visual Lab</p>
+        <h1 id="heroTitle">Pedal Pusher  吉他效果器</h1>
+      </div>
+      <button id="langToggleBtn" class="secondary-btn btn-quiet">EN</button>
+    </header>
+
+    <main class="layout">
+      <div class="left-stack">
+        <section class="panel tools-panel compact">
+          <h2 id="toneManageTitle">音色管理</h2>
+          <div class="tools-grid">
+            <div id="presetGroupTitle" class="tool-group-title">预设</div>
+            <div class="preset-wrap tool-group-block">
+              <label id="presetSelectLabel" for="presetSelect">音色预设</label>
+              <select id="presetSelect">
+                <option value="custom">Custom</option>
+                <option value="blues">Blues Drive</option>
+                <option value="rock">Rock Stack</option>
+                <option value="ambient">Ambient Wash</option>
+                <option value="shoegaze">Shoegaze Wall</option>
+                <option value="funk">Funk Wah</option>
+                <option value="surf">Surf Trem</option>
+                <option value="space">Space Phaser</option>
+                <option value="jet">Jet Flange</option>
+              </select>
+            </div>
+            <div id="toneDataGroupTitle" class="tool-group-title">音色数据</div>
+            <div class="preset-wrap tool-group-block">
+              <label id="toneDataNameLabel" for="toneDataName">音色名称</label>
+              <input id="toneDataName" type="text" maxlength="48" placeholder="例如：Warm Clean Solo" />
+            </div>
+            <button id="exportPresetBtn" class="secondary-btn btn-quiet">生成音色数据</button>
+            <button id="downloadSnapshotBtn" class="secondary-btn btn-quiet">下载音色数据</button>
+            <label id="importToneDataLabel" class="file-picker-btn block btn-quiet">
+              <span id="importToneDataText">导入音色数据</span>
+              <input id="importSnapshotInput" type="file" accept=".json,application/json" hidden />
+            </label>
+          </div>
+          <textarea id="presetExportOutput" class="export-output" readonly placeholder="点击“生成音色数据”查看当前链路 JSON"></textarea>
+        </section>
+
+        <section class="panel control-panel">
+          <h2 id="playExportTitle">播放与导出</h2>
+          <div class="transport">
+            <button id="playBtn" class="btn-primary icon-btn" title="播放" aria-label="播放">
+              <svg class="btn-ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  d="M8 5.5v13a1 1 0 0 0 1.53.85l10-6.5a1 1 0 0 0 0-1.7l-10-6.5A1 1 0 0 0 8 5.5z"
+                />
+              </svg>
+              <span id="playBtnText" class="btn-txt">播放</span>
+            </button>
+            <button id="pauseBtn" class="btn-quiet icon-btn" title="暂停 / 继续" aria-label="暂停 / 继续">
+              <svg class="btn-ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor" d="M8 6h3v12H8zM13 6h3v12h-3z" />
+              </svg>
+              <span id="pauseBtnText" class="btn-txt">暂停</span>
+            </button>
+            <button id="replayBtn" class="btn-quiet icon-btn" title="重播" aria-label="重播">
+              <svg class="btn-ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  d="M12 6a6 6 0 0 1 5.3 3.2l.7-2.2h2l-1.7 5.2H13v-2h3.2A4 4 0 1 0 16 16h2a6 6 0 0 1-6 6 6 6 0 1 1 0-12z"
+                />
+              </svg>
+              <span id="replayBtnText" class="btn-txt">重播</span>
+            </button>
+            <button id="stopBtn" class="btn-quiet icon-btn" title="停止" aria-label="停止">
+              <svg class="btn-ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor" d="M7 7h10v10H7z" />
+              </svg>
+              <span id="stopBtnText" class="btn-txt">停止</span>
+            </button>
+            <label class="file-picker-btn block btn-quiet icon-btn" title="替换音源（WAV / MP3 / M4A / OGG）">
+              <svg class="btn-ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  d="M7 3h7l4 4v4h-2V8h-3V5H8v6H6V4a1 1 0 0 1 1-1zm7 2.4V7h1.6L14 5.4zM12 12a6 6 0 0 1 5.82 4.53L20 15l-1.15 6-6-1.15 1.7-1.2A4 4 0 1 0 16 22h2a6 6 0 1 1-6-10z"
+                />
+              </svg>
+              <span id="replaceSourceBtnText" class="btn-txt">替换音源</span>
+              <input
+                id="demoFileInput"
+                type="file"
+                accept=".wav,.mp3,.m4a,.ogg,audio/wav,audio/x-wav,audio/mpeg,audio/mp4,audio/x-m4a,audio/ogg"
+                hidden
+              />
+            </label>
+            <button id="exportAudioBtn" class="btn-primary icon-btn" title="导出处理后音频（WAV）" aria-label="导出处理后音频（WAV）">
+              <svg class="btn-ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  d="M12 3a1 1 0 0 1 1 1v9.59l2.3-2.3 1.4 1.42-4.7 4.7-4.7-4.7 1.4-1.42 2.3 2.3V4a1 1 0 0 1 1-1zM5 19a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1z"
+                />
+              </svg>
+              <span id="exportAudioBtnText" class="btn-txt">导出素材</span>
+            </button>
+          </div>
+          <div id="sourceInfoCard" class="source-info-card" aria-live="polite">
+            <div id="sourceInfoTitle" class="source-info-title">当前音源信息</div>
+            <div id="sourceInfoBody" class="source-info-body">名称：未加载音源</div>
+            <button id="clearSourceBtn" class="secondary-btn btn-quiet source-clear-btn">清除音源并恢复内置 riff</button>
+          </div>
+        </section>
+      </div>
+
+      <div class="right-stack">
+        <section class="panel chain-panel">
+          <div class="panel-head">
+            <div>
+              <h2>Pedalboard</h2>
+              <p id="pedalboardSub" class="sub">每张效果器卡片内直接调参，拖拽改变横向连接顺序。</p>
+            </div>
+          </div>
+          <div class="module-block inline-library">
+            <h3 id="effectLibraryTitle">效果器库</h3>
+            <div id="effectLibrary" class="effect-library inline"></div>
+          </div>
+          <div class="chain-board">
+            <div class="board-rail"></div>
+            <svg id="chainCables" class="chain-cables" aria-hidden="true"></svg>
+            <div id="chainList" class="chain-list"></div>
+          </div>
+        </section>
+
+        <section class="panel viz-panel">
+          <h2 id="vizTitle">输入/输出可视化</h2>
+          <div class="viz-head">
+            <label class="gain-wrap">
+              <span id="masterGainLabel">主音量</span>
+              <input id="masterGain" type="range" min="0" max="1" step="0.01" value="0.8" />
+            </label>
+            <div class="meter-card">
+              <span id="outputMeterLabel">输出电平</span>
+              <div class="meter-shell">
+                <div id="outputMeterFill" class="meter-fill"></div>
+              </div>
+            </div>
+          </div>
+          <div class="canvas-grid compact">
+            <div>
+              <h3 id="waveInTitle">输入波形</h3>
+              <canvas id="waveIn" width="520" height="160"></canvas>
+            </div>
+            <div>
+              <h3 id="waveOutTitle">输出波形</h3>
+              <canvas id="waveOut" width="520" height="160"></canvas>
+            </div>
+            <div>
+              <h3 id="specInTitle">输入频谱</h3>
+              <canvas id="specIn" width="520" height="160"></canvas>
+            </div>
+            <div>
+              <h3 id="specOutTitle">输出频谱</h3>
+              <canvas id="specOut" width="520" height="160"></canvas>
+            </div>
+            <div class="wide-card">
+              <h3 id="waveCompareTitle">前后波形叠加对比</h3>
+              <canvas id="waveCompare" width="1060" height="180"></canvas>
+            </div>
+          </div>
+          <p id="status" class="status">状态：等待播放</p>
+          <p id="clipGuardHint" class="status clip-guard">Clip Guard：正常（留有动态余量）</p>
+          <p id="demoHintText" class="hint">
+            默认尝试加载 <code>/demo-guitar.wav</code>。如果文件不存在，会自动使用内置合成 riff。
+          </p>
+          <p id="loadHint" class="hint"></p>
+        </section>
+      </div>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
